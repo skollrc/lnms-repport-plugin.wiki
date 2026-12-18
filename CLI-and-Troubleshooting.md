@@ -1,40 +1,40 @@
-# CLI, Cron & Dépannage
+# CLI, Cron & Troubleshooting
 
-## Planification automatique (Cron)
+## Cron Schedule
 
-Créez `/etc/cron.d/librenms-traffic-reporter` :
+Add `/etc/cron.d/librenms-traffic-reporter`:
 
 ~~~cron
 * * * * * librenms php /opt/librenms/app/Plugins/TrafficReporter/Console/run_scheduled.php >> /opt/librenms/storage/app/traffic-reporter/cron.log 2>&1
 ~~~
 
-## Exécution manuelle en CLI
+## Manual CLI Execution
 
-Toujours exécuter sous l'utilisateur `librenms` :
+Always run as the `librenms` user:
 
 ~~~bash
-# Mode cron normal (exécute uniquement les tâches échues)
+# Run due tasks only (cron mode)
 sudo su - librenms -s /bin/bash -c "php /opt/librenms/app/Plugins/TrafficReporter/Console/run_scheduled.php"
 
-# Forcer toutes les tâches (ou une tâche précise)
+# Force all tasks (or a single task)
 sudo su - librenms -s /bin/bash -c "php /opt/librenms/app/Plugins/TrafficReporter/Console/run_scheduled.php --force"
 sudo su - librenms -s /bin/bash -c "php /opt/librenms/app/Plugins/TrafficReporter/Console/run_scheduled.php --force --task=daily"
 
-# Générer et archiver les snapshots dans le Report Center sans envoyer d'email
+# Archive snapshots in Report Center without sending email
 sudo su - librenms -s /bin/bash -c "php /opt/librenms/app/Plugins/TrafficReporter/Console/run_scheduled.php --force --archive-only"
 ~~~
 
-## Dépannage rapide
+## Troubleshooting
 
-* **Page blanche ou erreur `ViewException` après mise à jour** : videz le cache Blade et rechargez PHP-FPM :
+* **Blank page or `ViewException` after upgrade**: clear compiled views and reload PHP-FPM:
   ~~~bash
   sudo su - librenms -s /bin/bash -c "php /opt/librenms/lnms view:clear"
   systemctl list-units --type=service --state=running --no-legend '*fpm*' | awk '{print $1}' | xargs -r systemctl reload
   ~~~
-* **Vérifier les journaux** :
-  * Journal du plugin : `/opt/librenms/storage/app/traffic-reporter/run.log`
-  * Journal LibreNMS : `/opt/librenms/logs/librenms.log`
-* **Problème de droits sur les archives ou tâches** :
+* **Logs**:
+  * Plugin log: `/opt/librenms/storage/app/traffic-reporter/run.log`
+  * LibreNMS log: `/opt/librenms/logs/librenms.log`
+* **File ownership**:
   ~~~bash
   sudo chown -R librenms:librenms /opt/librenms/storage/app/traffic-reporter
   ~~~

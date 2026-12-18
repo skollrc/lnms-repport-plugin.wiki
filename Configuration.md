@@ -1,28 +1,28 @@
-# Configuration & Templates de fréquence
+# Configuration & Frequency Templates
 
-L'interface d'administration est accessible dans LibreNMS via **Plugins → TrafficReporter** (`/plugin/TrafficReporter`).
+Open the UI in LibreNMS under **Plugins -> TrafficReporter** (`/plugin/TrafficReporter`).
 
-## 1. Paramètres globaux (`Global Settings`)
+## 1. Global Settings
 
-* **LibreNMS Internal Base URL** : URL interne utilisée par le plugin pour récupérer les graphes PNG via l'API (ex. `http://127.0.0.1` ou `https://nms.domaine.tld`).
-* **LibreNMS API Token** : jeton API créé dans LibreNMS (stocké chiffré dans `config.json`).
-* **Mail Delivery Mode** :
-  * `Use LibreNMS Global Mail Settings` *(recommandé)* : réutilise la configuration mail globale de LibreNMS.
-  * `Localhost Relay` : envoi via `127.0.0.1:25` ou binaire `sendmail`.
-  * `Custom External SMTP` : serveur SMTP externe dédié avec STARTTLS/SSL et authentification.
+* **LibreNMS Internal Base URL**: internal base URL used to fetch RRD PNG graphs (e.g. `http://127.0.0.1` or `https://nms.example.org`).
+* **LibreNMS API Token**: API token stored encrypted in `config.json`.
+* **Mail Delivery Mode**:
+  * `Use LibreNMS Global Mail Settings` *(recommended)*: reuses LibreNMS global mail configuration.
+  * `Localhost Relay`: sends via `127.0.0.1:25` or the `sendmail` binary.
+  * `Custom External SMTP`: external SMTP server with STARTTLS/SSL and authentication.
 
-## 2. Templates de fréquence (1 clic)
+## 2. Frequency Templates (1-Click Presets)
 
-Chaque tâche peut appliquer l'un des 4 profils prédéfinis sans écraser les destinataires ni les graphes déjà épinglés :
+Apply a preset to a task while keeping recipients and pinned graphs:
 
-| Template | Objectif | Contenu type |
+| Template | Focus | Typical Content |
 | :--- | :--- | :--- |
-| **Daily Ops** | Exploitation quotidienne (*silence vert*) | Down récents, reboots `<24h`, erreurs de ports actives, exceptions BGP/OSPF, alertes matérielles/UPS |
-| **Weekly Net/Sec** | Revue hebdomadaire réseau & sécurité | SLA 7j, saturation & erreurs de ports, exceptions routage, Wi-Fi/Apps, graphes WAN/Firewall/WLC |
-| **Monthly SLA/Cap** | Capacité & SLA mensuel | SLA 30j, seuils CPU/RAM/Disque, vue complète routage & charge électrique UPS/PDU |
-| **Quarterly Exec** | Synthèse trimestrielle direction | SLA consolidé 90j / 365j et tendances long terme |
+| **Daily Ops** | Daily operations (*green silence*) | Recent down devices, `<24h` reboots, active port errors, BGP/OSPF exceptions, hardware/UPS alerts |
+| **Weekly Net/Sec** | Weekly network & security review | 7d SLA, port saturation & errors, routing exceptions, Wi-Fi/Apps, pinned WAN/firewall/WLC graphs |
+| **Monthly SLA/Cap** | Monthly SLA & capacity planning | 30d SLA, CPU/RAM/Disk thresholds, full routing & UPS/PDU load summaries |
+| **Quarterly Exec** | Executive quarterly review | Consolidated 90d / 365d SLA and long-term trends |
 
-## 3. Graphes épinglés
+## 3. Pinned Graphs
 
-* **Pinned Port Graphs** : recherche d'interface par hostname, `ifName` ou `ifAlias` (`port_bits`, `port_errors`, `port_upkts`, `port_nupkts`).
-* **Pinned Device Graphs** : recherche d'équipement puis découverte automatique des graphes disponibles dans MariaDB (`device_panos_sessions`, `device_wireless_clients`, `device_load`, `device_storage`, `device_temperature`, etc.).
+* **Pinned Port Graphs**: search by hostname, `ifName`, or `ifAlias` (`port_bits`, `port_errors`, `port_upkts`, `port_nupkts`).
+* **Pinned Device Graphs**: search a device and load graphs discovered from MariaDB. See [[Graph & Metric Reference|Graph-and-Metric-Reference]] for details.

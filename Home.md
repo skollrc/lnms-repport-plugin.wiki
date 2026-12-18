@@ -1,16 +1,18 @@
 # LibreNMS Infrastructure & SLA Reporter (`TrafficReporter` v4)
 
-**TrafficReporter** est un plugin natif pour LibreNMS transformant le reporting trafic en un véritable **centre de reporting Infrastructure, SLA, Réseau et Santé matérielle** avec archivage HTML intégré.
+**TrafficReporter** is a native LibreNMS plugin turning port-traffic reporting into a modular **Infrastructure, SLA, Network, and Health Reporting Center** with an embedded HTML archive viewer.
 
-## Fonctionnalités principales
+## Key Features
 
-* **Report Center (Archives HTML)** : snapshots autonomes (graphes RRD encodés en base64 + CSS `@media print` pour export PDF), métadonnées KPI JSON, visionneuse intégrée et renvoi par mail en 1 clic.
-* **Bannière KPI + Delta ($\Delta$)** : comparaison automatique des indicateurs clés par rapport à l'exécution précédente de la même tâche.
-* **4 Templates de fréquence** : `Daily Ops`, `Weekly Net/Sec`, `Monthly SLA/Cap` et `Quarterly Executive`.
-* **7 Briques modulaires** : SLA/Disponibilité, État du parc & Reboots, Erreurs/Saturation de ports physiques & LAG, Routage (BGP/OSPF/OSPFv3/VRFs), Wi-Fi & Applications Linux, Santé matérielle/Stockage/Optique SFP, Énergie/UPS/PDU.
-* **Graphes dynamiques épinglés** : ports (`port_bits`, `port_errors`, etc.) et graphes d'équipements découverts dynamiquement depuis LibreNMS (`device_panos_sessions`, `device_wireless_clients`, etc.).
-* **Filtres d'hygiène de production** : exclusion par regex, seuil d'équipements hors-ligne de longue durée (*stale down*) et raccourcissement du suffixe de domaine.
+* **Report Center (HTML Archives)**: standalone snapshots (inline base64 RRD graphs + `@media print` CSS for PDF export), JSON KPI metadata, built-in iframe viewer, and one-click email resend.
+* **KPI Banner + Delta**: automatic comparison of key metrics against the previous archived run of the same task.
+* **4 Frequency Templates**: `Daily Ops`, `Weekly Net/Sec`, `Monthly SLA/Cap`, and `Quarterly Executive`.
+* **7 Modular Bricks**: SLA/Availability, Fleet Status & Reboots, Physical/LAG Port Errors & Saturation, Routing (BGP/OSPF/OSPFv3/VRFs), Wi-Fi & Linux Apps, Compute/Storage/OOB Hardware/Optics, and Power/UPS/PDU.
+* **Dynamic Pinned Graphs**: ports (`port_bits`, `port_errors`, etc.) and device graphs discovered dynamically from MariaDB (`device_panos_sessions`, `device_wireless_clients`, etc.).
+* **Production Hygiene Filters**: regex host exclusion, stale-down threshold (`> N days`), and optional domain suffix stripping.
 
-## Démarrage rapide
+## Quick Links
 
-Consultez [[Installation & Upgrade|Installation]] pour déployer le plugin, puis [[Configuration & Templates|Configuration]] pour paramétrer vos premiers rapports.
+* [[Installation & Upgrade|Installation]]
+* [[Configuration & Templates|Configuration]]
+* [[Graph & Metric Reference|Graph-and-Metric-Reference]]

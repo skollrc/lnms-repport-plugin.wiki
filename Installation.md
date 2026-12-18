@@ -1,14 +1,14 @@
-# Installation & Mise à jour
+# Installation & Upgrade
 
-## Installation / Mise à jour en 1 commande
+## One-Command Install / Upgrade
 
-Exécutez sur le serveur LibreNMS (en `root` ou via `sudo`) :
+Run on your LibreNMS server (`root` or `sudo`):
 
 ~~~bash
 curl -fsSL https://raw.githubusercontent.com/skollrc/lnms-repport-plugin/main/scripts/install.sh | sudo bash
 ~~~
 
-## Permissions et activation du plugin
+## Permissions & Plugin Activation
 
 ~~~bash
 sudo chown -R librenms:librenms /opt/librenms/app/Plugins/TrafficReporter /opt/librenms/storage/app/traffic-reporter
@@ -16,19 +16,19 @@ sudo su - librenms -s /bin/bash -c "php /opt/librenms/lnms plugin:enable Traffic
 sudo su - librenms -s /bin/bash -c "php /opt/librenms/lnms view:clear"
 ~~~
 
-Si PHP-FPM est utilisé, rechargez le service pour vider l'OPcache (géré automatiquement par `install.sh` depuis la v4.0.1) :
+If PHP-FPM is running, reload it to flush OPcache (handled automatically by `install.sh` from `v4.0.1` onward):
 
 ~~~bash
 systemctl list-units --type=service --state=running --no-legend '*fpm*' | awk '{print $1}' | xargs -r systemctl reload
 ~~~
 
-## Emplacement des données persistantes
+## Persistent Storage Layout
 
-Toutes les données sont stockées hors du dossier du code plugin et sont conservées lors des mises à jour :
+All runtime state is stored outside the plugin code directory and survives upgrades:
 
-| Chemin | Contenu |
+| Path | Purpose |
 | :--- | :--- |
-| `/opt/librenms/storage/app/traffic-reporter/config.json` | Configuration globale (token API & SMTP chiffrés) |
-| `/opt/librenms/storage/app/traffic-reporter/tasks/*.json` | Définitions des tâches planifiées |
-| `/opt/librenms/storage/app/traffic-reporter/archives/*.{html,json}` | Snapshots HTML archivés et métadonnées KPI |
-| `/opt/librenms/storage/app/traffic-reporter/run.log` | Journal d'exécution |
+| `/opt/librenms/storage/app/traffic-reporter/config.json` | Global settings (encrypted API token & SMTP credentials) |
+| `/opt/librenms/storage/app/traffic-reporter/tasks/*.json` | Scheduled task definitions |
+| `/opt/librenms/storage/app/traffic-reporter/archives/*.{html,json}` | Archived HTML snapshots & KPI metadata |
+| `/opt/librenms/storage/app/traffic-reporter/run.log` | Execution log |

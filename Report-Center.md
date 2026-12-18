@@ -1,15 +1,15 @@
-# Report Center & Archives HTML
+# Report Center & Archives
 
-L'onglet **Report Center** centralise tous les snapshots générés par les tâches ayant l'option **Auto-archive in Report Center** activée.
+The **Report Center** tab stores HTML snapshots for tasks with **Auto-archive in Report Center** enabled.
 
-## Fonctionnalités de la visionneuse
+## Viewer Capabilities
 
-* **Filtres rapides** : par fréquence (`daily`, `weekly`, `monthly`, `quarterly`, `custom`) et par tâche.
-* **Consultation intégrée** : affichage direct du rapport complet en iframe avec ses graphes RRD embarqués en base64.
-* **Print / PDF** : feuille de style `@media print` dédiée pour un export PDF propre depuis le navigateur.
-* **Open Standalone** : ouverture du snapshot HTML pur dans un nouvel onglet.
-* **Resend by Email** : ré-envoi d'une archive vers les destinataires d'origine ou une adresse personnalisée (conversion automatique des images base64 en pièces jointes CID compatibles Outlook/Gmail).
+* **Filters**: filter history by frequency (`daily`, `weekly`, `monthly`, `quarterly`, `custom`) and by task.
+* **Embedded Viewer**: inspect full reports in an iframe with inline base64 graphs.
+* **Print / PDF**: `@media print` stylesheet for clean PDF export.
+* **Open Standalone**: open the raw snapshot in a new browser tab.
+* **Resend by Email**: resend an archive to original or custom recipients (converts inline base64 images back to CID attachments for mail clients).
 
-## Calcul des Deltas KPI
+## KPI Deltas
 
-Chaque archive enregistre un fichier `.json` compagnon contenant les KPI clés (`devices_down`, `devices_warn`, `port_errors_count`, `bgp_down`, `ospf_zero_nbr`, `sla_global`). Lors de l'exécution suivante de la même tâche, la bannière KPI affiche automatiquement l'évolution par rapport au snapshot précédent (`=`, `+N`, `-N`).
+Each snapshot writes a companion `.json` file with key KPIs (`devices_down`, `devices_warn`, `port_errors_count`, `bgp_down`, `ospf_zero_nbr`, `sla_global`). The next run of the same task automatically displays deltas against the previous archive.
