@@ -6,3 +6,4 @@
 * [[Report Center & Archives|Report-Center]]
 * [[Graph & Metric Reference|Graph-and-Metric-Reference]]
 * [[CLI, Cron & Troubleshooting|CLI-and-Troubleshooting]]
+- [PDF Cockpit & Critical Assets](PDF-Cockpit-and-Critical-Assets)
