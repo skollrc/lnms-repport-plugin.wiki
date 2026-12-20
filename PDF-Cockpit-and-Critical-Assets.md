@@ -33,3 +33,17 @@ In **Edit Task -> Critical Assets Focus — VIP Devices**, search and add any mo
 - **A4 PDF Attachment + Full Inline HTML (`pdf_html`)**: Attaches the A4 PDF while keeping the inline CID HTML email body.
 - **Inline HTML Only (`html`)**: Legacy HTML-only email mode.
 - **Date in Subject**: Appends `— YYYY-MM-DD` to the email subject so Gmail treats each daily report as a distinct message without clipping sections.
+
+## Screenshots
+
+### Web Interface — Task Editor & Report Center
+
+| Task Editor & Critical Assets Focus (VIP Devices) | Report Center (Dual HTML + A4 PDF Archives) |
+| :---: | :---: |
+| ![Task Editor & Critical Assets Focus](https://raw.githubusercontent.com/skollrc/lnms-repport-plugin/main/docs/screenshots/01-web-task-editor-critical-assets.jpg) | ![Report Center & Cockpit Preview](https://raw.githubusercontent.com/skollrc/lnms-repport-plugin/main/docs/screenshots/02-web-report-center-preview.jpg) |
+
+### Generated A4 PDF Report — Executive Cockpit & Critical Assets
+
+| Page 1 — Executive Cockpit, SVG Donuts & Power Bars | Page 2 — Auto-Profiled Critical Assets & RRD Graphs |
+| :---: | :---: |
+| ![A4 PDF Page 1 Executive Cockpit](https://raw.githubusercontent.com/skollrc/lnms-repport-plugin/main/docs/screenshots/03-pdf-page1-executive-cockpit.jpg) | ![A4 PDF Page 2 Critical Assets Focus](https://raw.githubusercontent.com/skollrc/lnms-repport-plugin/main/docs/screenshots/04-pdf-page2-critical-assets-focus.jpg) |
